@@ -1,0 +1,2 @@
+import{describe,expect,it}from"vitest";import{makeLevel,canRemove,removeScrew,isCleared}from"./game.js";
+describe("screwout",()=>{it("blocks upper",()=>{const s=makeLevel(1);expect(canRemove(s,2)).toBe(false);const a=removeScrew(s,0);const b=removeScrew(a.state,1);expect(canRemove(b.state,2)).toBe(true);});});

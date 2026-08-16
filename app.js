@@ -1,0 +1,4 @@
+import{makeLevel,canRemove,removeScrew,isCleared}from"./game.js";
+let state=makeLevel(1);const stage=document.getElementById("stage");const status=document.getElementById("status");
+function render(){stage.innerHTML="";state.screws.forEach(s=>{if(state.removed.has(s.id))return;const b=document.createElement("button");b.type="button";b.textContent="🔩"+s.id;b.style.position="absolute";b.style.left=(s.x*56)+"px";b.style.top=(s.y*56)+"px";b.style.minWidth="48px";b.style.minHeight="48px";b.disabled=!canRemove(state,s.id);b.onclick=()=>{const r=removeScrew(state,s.id);if(r.ok){state=r.state;if(isCleared(state)){status.textContent="過關！";state=makeLevel(state.level+1);}render();}};stage.appendChild(b);});status.textContent=`關卡 ${state.level} · 先拆無遮擋螺絲`;}
+document.getElementById("btn-new").onclick=()=>{state=makeLevel(1);render();};render();
